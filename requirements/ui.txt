@@ -1,0 +1,3 @@
+# Giao diện Streamlit gọi API qua HTTP (image Docker `ui`). Chế độ in-process cần thêm: pip install -r requirements/api.txt
+streamlit>=1.40
+httpx>=0.27

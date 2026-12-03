@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/
+data/interim/
+# data/processed/ được THEO DÕI trong git (1,4 MB, văn bản pháp luật công khai): cần cho Docker/CI/Streamlit khi clone. Xem README, mục Dữ liệu.
+runs/
+artifacts/
+.env
+.env.*
+!.env.example
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/

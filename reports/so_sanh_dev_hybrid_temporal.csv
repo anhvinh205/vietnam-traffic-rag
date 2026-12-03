@@ -1,0 +1,11 @@
+﻿a,b,metric,n_pairs,mean_a,mean_b,delta,ci_lo,ci_hi,wins_b,ties,wins_a,p,p_holm,p_method,mde80,primary,verdict
+hybrid,hybrid+temporal,chunk.hit@1,40,0.45,0.625,0.175,0.06388626903368291,0.3,7,33,0,0.015625,0.125,McNemar chính xác,0.170458056473083,False,xu hướng tốt hơn
+hybrid,hybrid+temporal,chunk.hit@3,40,0.7,0.75,0.05,0.0,0.125,2,38,0,0.5,1.0,McNemar chính xác,0.09777286438365268,False,chưa phân biệt được
+hybrid,hybrid+temporal,chunk.hit@5,40,0.85,0.875,0.025,0.0,0.075,1,39,0,1.0,1.0,McNemar chính xác,0.0700396304528242,False,chưa phân biệt được
+hybrid,hybrid+temporal,chunk.hit@10,40,0.95,0.975,0.025,0.0,0.075,1,39,0,1.0,1.0,McNemar chính xác,0.0700396304528242,False,chưa phân biệt được
+hybrid,hybrid+temporal,chunk.recall@5,40,0.6042261904761904,0.6292261904761904,0.024999999999999998,0.0,0.0625,3,37,0,0.25,1.0,hoán vị đổi dấu,0.04278838901302552,False,chưa phân biệt được
+hybrid,hybrid+temporal,chunk.mrr,40,0.6138354700854702,0.7182694962042788,0.10443402611880873,0.03672899342603178,0.18358443795550286,11,28,1,0.005859375,0.052734375,hoán vị đổi dấu,0.10200193562184887,False,xu hướng tốt hơn
+hybrid,hybrid+temporal,dieu.hit@1,40,0.5,0.65,0.15,0.05,0.275,6,34,0,0.03125,0.21875,McNemar chính xác,0.16018676328437956,False,xu hướng tốt hơn
+hybrid,hybrid+temporal,dieu.hit@5,40,0.95,0.975,0.025,0.0,0.075,1,39,0,1.0,1.0,McNemar chính xác,0.0700396304528242,False,chưa phân biệt được
+hybrid,hybrid+temporal,dieu.recall@5,40,0.8174999999999999,0.8508333333333333,0.03333333333333333,0.0,0.075,3,37,0,0.25,1.0,hoán vị đổi dấu,0.053395587761459855,False,chưa phân biệt được
+hybrid,hybrid+temporal,dieu.mrr,40,0.6802777777777778,0.7602777777777778,0.08,0.017500000000000005,0.15416666666666667,8,31,1,0.01953125,0.01953125,hoán vị đổi dấu,0.09361337669364839,True,tốt hơn

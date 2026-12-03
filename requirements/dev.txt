@@ -1,0 +1,7 @@
+# Phát triển + CI: mọi thứ cần để chạy lint và toàn bộ test (không gồm dense).
+-r api.txt
+-r ui.txt
+starlette>=0.40   # tránh xung đột `DEFAULT_EXCLUDED_CONTENT_TYPES` với streamlit khi cài trên môi trường có fastapi/starlette cũ
+pytest>=8
+pytest-cov>=5
+ruff>=0.5

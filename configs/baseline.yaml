@@ -1,0 +1,49 @@
+# Cấu hình tập trung cho truy xuất + eval. Mọi tham số ảnh hưởng tới INDEX hoặc QUERY nằm ở đây (một nguồn duy nhất)
+# để index lúc build và truy vấn lúc chạy luôn dùng cùng tokenizer/model/prefix (tránh lệch kiểu train/serve skew).
+corpus:
+  include_breadcrumb: true     # đưa 'văn bản > Điều N. Tiêu đề' vào văn bản được index: điểm đứng riêng không nói rõ loại xe, tiêu đề Điều thì có
+  files:
+    - {doc: "36/2024/QH15",    path: data/processed/36-2024-qh15.jsonl}
+    - {doc: "168/2024/NĐ-CP",  path: data/processed/168-2024-nd-cp.jsonl}
+    - {doc: "238/2026/NĐ-CP",  path: data/processed/238-2026-nd-cp.jsonl}
+    - {doc: "118/2025/QH15",   path: data/processed/118-2025-qh15.jsonl, include_dieu: ["7", "11"]}   # Điều 7 (sửa Luật 36) + Điều 11 (hiệu lực). Điều 8 (sửa Luật Đường bộ 35/2024) bị loại vì corpus v1 chưa có Luật 35/2024: thêm "8" khi thêm luật đó
+tokenizer:
+  mode: syllable               # syllable | pyvi
+  strip_accents: false         # true: bỏ dấu (để xử lý truy vấn gõ không dấu); chưa đánh giá
+bm25: {k1: 1.5, b: 0.75}       # mặc định chuẩn, CHƯA chỉnh
+dense:
+  model: intfloat/multilingual-e5-small
+  query_prefix: "query: "
+  passage_prefix: "passage: "
+  batch_size: 32
+query:
+  expand: true                 # tiền xử lý tiếng lóng/khẩu ngữ + mở rộng khái niệm pháp lý & hỗ trợ câu gõ không dấu
+hybrid: {rrf_k: 60, depth: 50}
+retrieval: {top_k: 50}
+eval:
+  questions: eval/questions.jsonl
+  default_split: dev
+  ks: [1, 3, 5, 10, 50]
+runs_dir: runs
+artifacts_dir: artifacts
+temporal:                      # truy xuất theo thời điểm (as_of): đồ thị sửa đổi dựng từ amendments.csv; bật bằng `--temporal` ở src.eval.run
+  amendments: data/amendments.csv
+  manifest: data/manifest.json # lấy ngày hiệu lực của văn bản sửa đổi (dùng khi cột hieu_luc_tu có nhiều mốc áp dụng)
+  superseded: flag             # flag: giữ chunk gốc bị thay kèm cờ | drop: bỏ chunk gốc bị thay/bãi bỏ
+  pull_amendments: true        # kéo chunk sửa đổi đã hiệu lực lên ngay trước chunk gốc bị thay
+  overfetch: 20                # lấy thêm k+20 để vẫn đủ k kết quả sau khi loại chunk sửa đổi chưa hiệu lực
+  max_pull: 3
+  original_effective: data/original_effective.csv   # hiệu lực của chính chunk gốc (vd điểm m khoản 3 Điều 6 NĐ 168: 2026-01-01)
+  not_yet_effective: flag      # chunk gốc chưa có hiệu lực tại as_of: flag (kèm chunk giải thích) | drop
+generation:                    # lớp sinh câu trả lời (dùng free-tier API hoặc OpenAI-compatible/Ollama)
+  provider: gemini             # gemini (GEMINI_API_KEY) | openai_compat (Groq/OpenRouter/Ollama qua base_url)
+  model: gemini-2.5-flash
+  base_url: ""                 # để trống với gemini; vd https://api.groq.com/openai/v1 hoặc http://localhost:11434/v1
+  top_k: 12                    # số chunk đưa vào prompt (top-8 thiếu Điều 45/238|20 ở 10/40 câu dev)
+  temperature: 0.0
+  max_tokens: 1024             # đủ chỗ khi có JSON có cấu trúc; thinking_budget=0 tránh suy nghĩ ăn hết token
+  thinking_budget: 0           # với Gemini 2.5 Flash: 0 tắt thinking mặc định; đặt >0 nếu muốn bật
+  structured_output: true      # trả JSON {answer, citations, refused, caveats}
+  superseded_context: compact  # compact: rút gọn bản gốc khi bản sửa đã có trong ngữ cảnh | full: giữ nguyên
+  delay_s: 4.0                 # giãn cách giữa các request để tránh chạm rate limit free tier
+  cache_dir: artifacts/llm_cache

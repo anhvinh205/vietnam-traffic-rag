@@ -1,0 +1,60 @@
+{
+  "36-2024-qh15": {
+    "so_hieu": "36/2024/QH15",
+    "files": [
+      "36-2024-qh15.pdf",
+      "36-2024-qh15_tiep.pdf"
+    ],
+    "nguon": "Công báo số 977+978 và 979+980, ngày 24-8-2024",
+    "ngay_thong_qua": "2024-06-27",
+    "ngay_hieu_luc": "2025-01-01",
+    "ghi_chu": "khoản 3 Điều 10: ban đầu 2026-01-01, bị sửa thành 2026-07-01 bởi Luật 118/2025",
+    "text_layer": true,
+    "sha256": {
+      "36-2024-qh15.pdf": "e83b092fd1e93a63d3082424bd63e7ad99afcf39ba3729f6d82ce19fe8b33690",
+      "36-2024-qh15_tiep.pdf": "55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c"
+    }
+  },
+  "118-2025-qh15": {
+    "so_hieu": "118/2025/QH15",
+    "files": [
+      "118_2025_QH15.docx"
+    ],
+    "ngay_thong_qua": "2025-12-10",
+    "ngay_hieu_luc": "2026-07-01",
+    "text_layer": true,
+    "nguon_text": "Word .docx -> pandoc plain",
+    "ghi_chu": "Điều 11: hiệu lực 2026-07-01, riêng điểm a khoản 20 Điều 7: 2026-01-01. Luật sửa đổi 10 luật; chỉ Điều 7 (sửa Luật 36/2024/QH15) liên quan. Bản scan PDF trước đó đã được thay thế",
+    "sha256": {
+      "118_2025_QH15.docx": "47c29ae5751e9eb692543e5a5cc50066b148a8630457eddaed6e544378240ebb"
+    }
+  },
+  "168-2024-nd-cp": {
+    "so_hieu": "168/2024/NĐ-CP",
+    "files": [
+      "168_2024_NĐ_CP.doc"
+    ],
+    "ngay_ban_hanh": "2024-12-26",
+    "ngay_hieu_luc": "2025-01-01",
+    "text_layer": true,
+    "nguon_text": "Word .doc -> .docx (LibreOffice) -> pandoc plain",
+    "ghi_chu": "Điều 53 khoản 2: điểm m khoản 3 Điều 6, điểm e khoản 4 Điều 26, điểm b khoản 1 Điều 27 hiệu lực 2026-01-01; điểm b khoản 1 Điều 32 theo pháp luật bảo vệ môi trường về kiểm định khí thải xe mô tô, xe gắn máy. Đã đối chiếu với bản scan cũ; bản scan cũ thay thế bằng bản .doc",
+    "sha256": {
+      "168_2024_NĐ_CP.doc": "174e395eecce018d603dd6c2f8aa301d1ce1dd6886ee8594fa9c68c5da7418f7"
+    }
+  },
+  "238-2026-nd-cp": {
+    "so_hieu": "238/2026/NĐ-CP",
+    "files": [
+      "238_2026_NĐ_CP.doc"
+    ],
+    "ngay_ban_hanh": "2026-06-26",
+    "ngay_hieu_luc": "2026-08-15",
+    "text_layer": true,
+    "nguon_text": "Word .doc -> .docx (LibreOffice) -> pandoc plain",
+    "ghi_chu": "Điều 18: quy định thiết bị ghi hình người lái xe hiệu lực 2028-01-01, khoang chở khách 2029-01-01. Điều 21 (chuyển tiếp): áp dụng nghị định có hiệu lực tại thời điểm thực hiện hành vi. Hai bản scan PDF gửi trước đó đã được thay thế",
+    "sha256": {
+      "238_2026_NĐ_CP.doc": "23d9ab9c40b084a9688ba81bf5f76adca405d58698740a36586b808c89454318"
+    }
+  }
+}

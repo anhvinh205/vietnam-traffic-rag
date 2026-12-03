@@ -1,0 +1,11 @@
+﻿a,b,metric,n_pairs,mean_a,mean_b,delta,ci_lo,ci_hi,wins_b,ties,wins_a,p,p_holm,p_method,mde80,primary,verdict
+dense,dense+temporal,chunk.hit@1,40,0.425,0.575,0.15,0.025,0.3,7,32,1,0.0703125,0.4921875,McNemar chính xác,0.1890038768322344,False,xu hướng tốt hơn
+dense,dense+temporal,chunk.hit@3,40,0.625,0.675,0.05,-0.075,0.175,4,34,2,0.6875,1.0,McNemar chính xác,0.17229296463280583,False,chưa phân biệt được
+dense,dense+temporal,chunk.hit@5,40,0.75,0.825,0.075,-0.025,0.2,4,35,1,0.375,1.0,McNemar chính xác,0.15499876081290606,False,chưa phân biệt được
+dense,dense+temporal,chunk.hit@10,40,0.875,0.95,0.075,-0.025,0.2,4,35,1,0.375,1.0,McNemar chính xác,0.15499876081290606,False,chưa phân biệt được
+dense,dense+temporal,chunk.recall@5,40,0.5288095238095238,0.5713690476190476,0.042559523809523804,-0.036904761904761905,0.1125,7,32,1,0.3046875,1.0,hoán vị đổi dấu,0.10277680768421162,False,chưa phân biệt được
+dense,dense+temporal,chunk.mrr,40,0.570339275964276,0.6766071428571429,0.1062678668928669,0.0067997238080449475,0.2086127745764895,13,23,4,0.0350341796875,0.2802734375,hoán vị đổi dấu,0.1377190899782135,False,xu hướng tốt hơn
+dense,dense+temporal,dieu.hit@1,40,0.475,0.65,0.175,0.05,0.3,7,33,0,0.015625,0.140625,McNemar chính xác,0.170458056473083,False,xu hướng tốt hơn
+dense,dense+temporal,dieu.hit@5,40,0.9,0.95,0.05,-0.05,0.15,3,36,1,0.625,1.0,McNemar chính xác,0.14007926090564835,False,chưa phân biệt được
+dense,dense+temporal,dieu.recall@5,40,0.7508333333333332,0.8141666666666666,0.06333333333333332,-0.029166666666666664,0.16,6,33,1,0.21875,1.0,hoán vị đổi dấu,0.13252436365111606,False,chưa phân biệt được
+dense,dense+temporal,dieu.mrr,40,0.6471846567411083,0.7666666666666666,0.11948200992555831,0.04685024018500321,0.20508142387957004,12,27,1,0.00244140625,0.00244140625,hoán vị đổi dấu,0.10849640154177803,True,tốt hơn

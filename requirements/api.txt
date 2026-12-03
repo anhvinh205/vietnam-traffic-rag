@@ -1,0 +1,5 @@
+# Dịch vụ FastAPI (image Docker `api`).
+-r ../requirements.txt
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.7

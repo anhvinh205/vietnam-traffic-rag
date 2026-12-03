@@ -1,0 +1,475 @@
+{
+  "meta": {
+    "info": {
+      "split": "dev",
+      "bộ câu hỏi": "eval/questions.jsonl (sha256 2ab1c3d6f34f…)",
+      "hệ thống": "hybrid [1 lần chạy: 20261124-232758_hybrid_dev.json]; hybrid+temporal [1 lần chạy: 20261125-124641-047_hybrid+temporal_dev.json]",
+      "số câu có kết quả": "hybrid=40, hybrid+temporal=40"
+    },
+    "warnings": []
+  },
+  "report": {
+    "kind": "retrieval",
+    "alpha": 0.05,
+    "n_boot": 10000,
+    "seed": 0,
+    "baseline": "hybrid",
+    "labels": [
+      "hybrid",
+      "hybrid+temporal"
+    ],
+    "metrics": [
+      "chunk.hit@1",
+      "chunk.hit@3",
+      "chunk.hit@5",
+      "chunk.hit@10",
+      "chunk.recall@5",
+      "chunk.mrr",
+      "dieu.hit@1",
+      "dieu.hit@5",
+      "dieu.recall@5",
+      "dieu.mrr"
+    ],
+    "primary": [
+      "dieu.mrr"
+    ],
+    "single": {
+      "chunk.hit@1": {
+        "hybrid": {
+          "n": 40,
+          "mean": 0.45,
+          "ci": [
+            0.30705307810904925,
+            0.6017090820106794
+          ],
+          "ci_method": "Wilson"
+        },
+        "hybrid+temporal": {
+          "n": 40,
+          "mean": 0.625,
+          "ci": [
+            0.4703243913730111,
+            0.7577702083276672
+          ],
+          "ci_method": "Wilson"
+        }
+      },
+      "chunk.hit@3": {
+        "hybrid": {
+          "n": 40,
+          "mean": 0.7,
+          "ci": [
+            0.5456998118185507,
+            0.8192515477025347
+          ],
+          "ci_method": "Wilson"
+        },
+        "hybrid+temporal": {
+          "n": 40,
+          "mean": 0.75,
+          "ci": [
+            0.5980603857923198,
+            0.8581288136090369
+          ],
+          "ci_method": "Wilson"
+        }
+      },
+      "chunk.hit@5": {
+        "hybrid": {
+          "n": 40,
+          "mean": 0.85,
+          "ci": [
+            0.709276756335103,
+            0.9293881228267964
+          ],
+          "ci_method": "Wilson"
+        },
+        "hybrid+temporal": {
+          "n": 40,
+          "mean": 0.875,
+          "ci": [
+            0.738878801611489,
+            0.945404997490546
+          ],
+          "ci_method": "Wilson"
+        }
+      },
+      "chunk.hit@10": {
+        "hybrid": {
+          "n": 40,
+          "mean": 0.95,
+          "ci": [
+            0.8349612263085903,
+            0.9861793326138516
+          ],
+          "ci_method": "Wilson"
+        },
+        "hybrid+temporal": {
+          "n": 40,
+          "mean": 0.975,
+          "ci": [
+            0.8711863103652591,
+            0.9955731684973186
+          ],
+          "ci_method": "Wilson"
+        }
+      },
+      "chunk.recall@5": {
+        "hybrid": {
+          "n": 40,
+          "mean": 0.6042261904761904,
+          "ci": [
+            0.48506612509063657,
+            0.7211508123640452
+          ],
+          "ci_method": "bootstrap mở rộng"
+        },
+        "hybrid+temporal": {
+          "n": 40,
+          "mean": 0.6292261904761904,
+          "ci": [
+            0.5150330625453183,
+            0.7433333333333333
+          ],
+          "ci_method": "bootstrap mở rộng"
+        }
+      },
+      "chunk.mrr": {
+        "hybrid": {
+          "n": 40,
+          "mean": 0.61383547008547,
+          "ci": [
+            0.49265427172541965,
+            0.7329309150397005
+          ],
+          "ci_method": "bootstrap mở rộng"
+        },
+        "hybrid+temporal": {
+          "n": 40,
+          "mean": 0.7182694962042788,
+          "ci": [
+            0.5963208276020874,
+            0.834206933807849
+          ],
+          "ci_method": "bootstrap mở rộng"
+        }
+      },
+      "dieu.hit@1": {
+        "hybrid": {
+          "n": 40,
+          "mean": 0.5,
+          "ci": [
+            0.35199526933465386,
+            0.6480047306653461
+          ],
+          "ci_method": "Wilson"
+        },
+        "hybrid+temporal": {
+          "n": 40,
+          "mean": 0.65,
+          "ci": [
+            0.495058808372577,
+            0.778654711268237
+          ],
+          "ci_method": "Wilson"
+        }
+      },
+      "dieu.hit@5": {
+        "hybrid": {
+          "n": 40,
+          "mean": 0.95,
+          "ci": [
+            0.8349612263085903,
+            0.9861793326138516
+          ],
+          "ci_method": "Wilson"
+        },
+        "hybrid+temporal": {
+          "n": 40,
+          "mean": 0.975,
+          "ci": [
+            0.8711863103652591,
+            0.9955731684973186
+          ],
+          "ci_method": "Wilson"
+        }
+      },
+      "dieu.recall@5": {
+        "hybrid": {
+          "n": 40,
+          "mean": 0.8175000000000001,
+          "ci": [
+            0.7171295423011228,
+            0.9083333333333334
+          ],
+          "ci_method": "bootstrap mở rộng"
+        },
+        "hybrid+temporal": {
+          "n": 40,
+          "mean": 0.8508333333333333,
+          "ci": [
+            0.7633333333333333,
+            0.9291666666666666
+          ],
+          "ci_method": "bootstrap mở rộng"
+        }
+      },
+      "dieu.mrr": {
+        "hybrid": {
+          "n": 40,
+          "mean": 0.6802777777777778,
+          "ci": [
+            0.5720833333333333,
+            0.7870833333333334
+          ],
+          "ci_method": "bootstrap mở rộng"
+        },
+        "hybrid+temporal": {
+          "n": 40,
+          "mean": 0.7602777777777778,
+          "ci": [
+            0.648827145939076,
+            0.863456819232959
+          ],
+          "ci_method": "bootstrap mở rộng"
+        }
+      }
+    },
+    "pairs": [
+      {
+        "a": "hybrid",
+        "b": "hybrid+temporal",
+        "rows": [
+          {
+            "metric": "chunk.hit@1",
+            "n_pairs": 40,
+            "mean_a": 0.45,
+            "mean_b": 0.625,
+            "delta": 0.175,
+            "ci": [
+              0.06388626903368291,
+              0.3
+            ],
+            "wins_b": 7,
+            "wins_a": 0,
+            "ties": 33,
+            "p": 0.015625,
+            "p_method": "McNemar chính xác",
+            "mde80": 0.170458056473083,
+            "lower_better": false,
+            "binary": true,
+            "primary": false,
+            "p_holm": 0.125,
+            "verdict": "xu hướng tốt hơn"
+          },
+          {
+            "metric": "chunk.hit@3",
+            "n_pairs": 40,
+            "mean_a": 0.7,
+            "mean_b": 0.75,
+            "delta": 0.05,
+            "ci": [
+              0.0,
+              0.125
+            ],
+            "wins_b": 2,
+            "wins_a": 0,
+            "ties": 38,
+            "p": 0.5,
+            "p_method": "McNemar chính xác",
+            "mde80": 0.09777286438365268,
+            "lower_better": false,
+            "binary": true,
+            "primary": false,
+            "p_holm": 1.0,
+            "verdict": "chưa phân biệt được"
+          },
+          {
+            "metric": "chunk.hit@5",
+            "n_pairs": 40,
+            "mean_a": 0.85,
+            "mean_b": 0.875,
+            "delta": 0.025,
+            "ci": [
+              0.0,
+              0.075
+            ],
+            "wins_b": 1,
+            "wins_a": 0,
+            "ties": 39,
+            "p": 1.0,
+            "p_method": "McNemar chính xác",
+            "mde80": 0.0700396304528242,
+            "lower_better": false,
+            "binary": true,
+            "primary": false,
+            "p_holm": 1.0,
+            "verdict": "chưa phân biệt được"
+          },
+          {
+            "metric": "chunk.hit@10",
+            "n_pairs": 40,
+            "mean_a": 0.95,
+            "mean_b": 0.975,
+            "delta": 0.025,
+            "ci": [
+              0.0,
+              0.075
+            ],
+            "wins_b": 1,
+            "wins_a": 0,
+            "ties": 39,
+            "p": 1.0,
+            "p_method": "McNemar chính xác",
+            "mde80": 0.0700396304528242,
+            "lower_better": false,
+            "binary": true,
+            "primary": false,
+            "p_holm": 1.0,
+            "verdict": "chưa phân biệt được"
+          },
+          {
+            "metric": "chunk.recall@5",
+            "n_pairs": 40,
+            "mean_a": 0.6042261904761904,
+            "mean_b": 0.6292261904761904,
+            "delta": 0.024999999999999998,
+            "ci": [
+              0.0,
+              0.0625
+            ],
+            "wins_b": 3,
+            "wins_a": 0,
+            "ties": 37,
+            "p": 0.25,
+            "p_method": "hoán vị đổi dấu",
+            "mde80": 0.04278838901302552,
+            "lower_better": false,
+            "binary": false,
+            "primary": false,
+            "p_holm": 1.0,
+            "verdict": "chưa phân biệt được"
+          },
+          {
+            "metric": "chunk.mrr",
+            "n_pairs": 40,
+            "mean_a": 0.6138354700854702,
+            "mean_b": 0.7182694962042788,
+            "delta": 0.10443402611880873,
+            "ci": [
+              0.03672899342603178,
+              0.18358443795550286
+            ],
+            "wins_b": 11,
+            "wins_a": 1,
+            "ties": 28,
+            "p": 0.005859375,
+            "p_method": "hoán vị đổi dấu",
+            "mde80": 0.10200193562184887,
+            "lower_better": false,
+            "binary": false,
+            "primary": false,
+            "p_holm": 0.052734375,
+            "verdict": "xu hướng tốt hơn"
+          },
+          {
+            "metric": "dieu.hit@1",
+            "n_pairs": 40,
+            "mean_a": 0.5,
+            "mean_b": 0.65,
+            "delta": 0.15,
+            "ci": [
+              0.05,
+              0.275
+            ],
+            "wins_b": 6,
+            "wins_a": 0,
+            "ties": 34,
+            "p": 0.03125,
+            "p_method": "McNemar chính xác",
+            "mde80": 0.16018676328437956,
+            "lower_better": false,
+            "binary": true,
+            "primary": false,
+            "p_holm": 0.21875,
+            "verdict": "xu hướng tốt hơn"
+          },
+          {
+            "metric": "dieu.hit@5",
+            "n_pairs": 40,
+            "mean_a": 0.95,
+            "mean_b": 0.975,
+            "delta": 0.025,
+            "ci": [
+              0.0,
+              0.075
+            ],
+            "wins_b": 1,
+            "wins_a": 0,
+            "ties": 39,
+            "p": 1.0,
+            "p_method": "McNemar chính xác",
+            "mde80": 0.0700396304528242,
+            "lower_better": false,
+            "binary": true,
+            "primary": false,
+            "p_holm": 1.0,
+            "verdict": "chưa phân biệt được"
+          },
+          {
+            "metric": "dieu.recall@5",
+            "n_pairs": 40,
+            "mean_a": 0.8174999999999999,
+            "mean_b": 0.8508333333333333,
+            "delta": 0.03333333333333333,
+            "ci": [
+              0.0,
+              0.075
+            ],
+            "wins_b": 3,
+            "wins_a": 0,
+            "ties": 37,
+            "p": 0.25,
+            "p_method": "hoán vị đổi dấu",
+            "mde80": 0.053395587761459855,
+            "lower_better": false,
+            "binary": false,
+            "primary": false,
+            "p_holm": 1.0,
+            "verdict": "chưa phân biệt được"
+          },
+          {
+            "metric": "dieu.mrr",
+            "n_pairs": 40,
+            "mean_a": 0.6802777777777778,
+            "mean_b": 0.7602777777777778,
+            "delta": 0.08,
+            "ci": [
+              0.017500000000000005,
+              0.15416666666666667
+            ],
+            "wins_b": 8,
+            "wins_a": 1,
+            "ties": 31,
+            "p": 0.01953125,
+            "p_method": "hoán vị đổi dấu",
+            "mde80": 0.09361337669364839,
+            "lower_better": false,
+            "binary": false,
+            "primary": true,
+            "p_holm": 0.01953125,
+            "verdict": "tốt hơn"
+          }
+        ],
+        "summary": {
+          "tốt hơn": 1,
+          "xu hướng tốt hơn": 3,
+          "chưa phân biệt được": 6,
+          "xu hướng kém hơn": 0,
+          "kém hơn": 0
+        }
+      }
+    ],
+    "by_type": []
+  }
+}

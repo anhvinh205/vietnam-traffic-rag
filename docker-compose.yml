@@ -1,0 +1,70 @@
+# docker compose up --build            -> API (8000) + giao diện (8501), retriever BM25, không cần torch
+# docker compose --profile hybrid up   -> thêm api-hybrid (8001), retriever hybrid (build nặng, cần mạng để tải model lần đầu)
+# Khoá và cấu hình truyền qua biến môi trường / file .env (xem .env.example); KHÔNG ghi khoá vào image.
+name: vn-traffic-rag
+
+x-api-env: &api-env
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  GROQ_API_KEY: ${GROQ_API_KEY:-}
+  OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+  TRUST_PROXY: ${TRUST_PROXY:-false}
+  TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+  GENERATION_PROVIDER: ${GENERATION_PROVIDER:-gemini}
+  GENERATION_MODEL: ${GENERATION_MODEL:-gemini-2.5-flash}
+  GENERATION_BASE_URL: ${GENERATION_BASE_URL:-}
+  LLM_ENABLED: ${LLM_ENABLED:-true}
+  LLM_DELAY_S: ${LLM_DELAY_S:-4}
+  LLM_CACHE_DIR: /cache
+  UI_API_KEY: ${UI_API_KEY:-}
+  LLM_MAX_CONCURRENT: ${LLM_MAX_CONCURRENT:-4}
+  API_KEYS: ${API_KEYS:-}
+  RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-30}
+  CORS_ORIGINS: ${CORS_ORIGINS:-}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  LOG_QUESTIONS: ${LOG_QUESTIONS:-false}
+
+services:
+  api:
+    build: {context: ., target: api, args: {GIT_SHA: "${GIT_SHA:-dev}"}}
+    image: vn-traffic-rag-api:${TAG:-local}
+    environment: {<<: *api-env, RETRIEVER: bm25}
+    ports: ["${API_PORT:-8000}:8000"]
+    volumes: ["llm_cache:/cache"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  ui:
+    build: {context: ., target: ui, args: {GIT_SHA: "${GIT_SHA:-dev}"}}
+    image: vn-traffic-rag-ui:${TAG:-local}
+    environment:
+      HOME: /tmp
+      API_URL: http://api:8000
+      API_KEY: ${UI_API_KEY:-}
+    ports: ["${UI_PORT:-8501}:8501"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    depends_on: {api: {condition: service_healthy}}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  api-hybrid:
+    profiles: ["hybrid"]
+    build: {context: ., target: api-hybrid, args: {GIT_SHA: "${GIT_SHA:-dev}"}}
+    image: vn-traffic-rag-api-hybrid:${TAG:-local}
+    environment: {<<: *api-env, RETRIEVER: hybrid}
+    read_only: true
+    tmpfs: ["/tmp"]
+    ports: ["8001:8000"]
+    volumes: ["llm_cache:/cache", "dense_cache:/app/artifacts"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  llm_cache:
+  dense_cache:
