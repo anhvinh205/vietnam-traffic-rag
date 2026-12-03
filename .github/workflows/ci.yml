@@ -32,7 +32,7 @@ jobs:
             requirements/*.txt
       - run: pip install -c requirements/constraints.txt ruff
       - run: ruff check .
-      - uses: hadolint/hadolint-action@v3.1.0
+      - uses: hadolint/hadolint-action@v3.5.0
         with:
           dockerfile: Dockerfile
 
