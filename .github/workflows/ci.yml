@@ -116,7 +116,7 @@ jobs:
         run: |
           if [ -f data/processed/168-2024-nd-cp.jsonl ]; then echo "has_data=true" >> "$GITHUB_OUTPUT"
           else echo "::notice::data/processed không có trong repo: bỏ qua build Docker."; echo "has_data=false" >> "$GITHUB_OUTPUT"; fi
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
         if: steps.data.outputs.has_data == 'true'
       - name: Build và khởi động api + ui
         if: steps.data.outputs.has_data == 'true'
